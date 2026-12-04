@@ -1,4 +1,10 @@
 from datetime import datetime
+import random
+import webbrowser
+
+def search():
+    query = input("Search for: ")
+    webbrowser.open(f"https://www.google.com/search?q={query}")
 
 def show_time():
     now = datetime.now()
@@ -10,14 +16,22 @@ def say_hi():
 def say_bye():
     print("bye")
 
+def tell_joke():
+    jokes = [
+        "what do u call a bear with no teeth?",
+        "thing counters bp",
+        "whose sus like didy",
+    ]
+    print(random.choice(jokes))
+
 
 actions = {
     "hello" : say_hi,
     "bye" : say_bye,
-    "time" : show_time
+    "time" : show_time,
+    "joke" : tell_joke,
+    "search" : search,
 }
-user_input = "hello"
-actions[user_input]()
 
 while True:
     word = input("say something: ").strip().lower()
@@ -30,9 +44,3 @@ while True:
     else:
         print("I don't understand that command.")
 
-
-# while True: 
-#     answer = input("> ")
-#     if answer == "stop":
-#         break
-#     print("you said: ", answer)
