@@ -1,14 +1,14 @@
 from commands import actions
 
 while True:
-    line = input("say something: ").strip( ).lower()
+    line = input("say something: ").strip( )
     parts = line.split()
 
     if not parts:
         continue
 
 
-    command = parts[0]
+    command = parts[0].lower()
     args = " ".join(parts[1:])
 
     if command == "exit": 

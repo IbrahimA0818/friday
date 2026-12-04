@@ -8,7 +8,7 @@ Build a command-line assistant in Python, learning as I go.
 - Input loop with exit
 - Dictionary of commands: hello, bye, time, joke
 
-## In progress
+## done
 - search command (learning f-strings, then function parameters)
 
 ## Stuck on / lessons learned
@@ -23,7 +23,7 @@ Build a command-line assistant in Python, learning as I go.
 ## Roadmap
 1. Core loop and commands (done)
 2. Arguments
-3. Organize and publish
+3. Organize and publish // in prog
 4. PC actions and file I/O
 5. Voice
 6. LLM brain

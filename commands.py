@@ -4,6 +4,10 @@ import webbrowser
 from urllib.parse import quote_plus
 
 def search(query):
+    if not query:
+        print("What are you searching for? Try: search how to make eggs")
+        return
+
     safe = quote_plus(query)
     webbrowser.open(f"https://www.google.com/search?q={safe}")
 
