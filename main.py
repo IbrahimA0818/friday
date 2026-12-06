@@ -15,6 +15,7 @@ while True:
         break
 
     if command in actions:
-        actions[command](args)
+        action, description = actions[command]
+        action(args)
     else:
         print("i dont understand that command.")
