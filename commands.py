@@ -71,7 +71,7 @@ def tell_joke(args=""):
     jokes = [
         "what do u call a bear with no teeth?.... gummy bears!!!!",
         "thing counters bp..... ;]",
-        "whose sus like didy  0_0",
+        "whose sus like imposter  0_0",
     ]
     print(random.choice(jokes))
 
