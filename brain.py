@@ -1,14 +1,70 @@
-from dotenv import load_dotenv
-from google import genai
+import ollama
 
-load_dotenv()
+MODEL = "qwen3.5:9b"
 
-MODEL = "gemini-3.5-flash-lite"
-client = genai.Client()
+SYSTEM = (
+    "You route requests for a command-line assistant. "
+    "Call a tool only if the user is clearly asking for that action right now. "
+    "If no tool fits, the input is unclear, the user is only commenting or asking "
+    "a general question, or the user says not to do something, call none."
+)
 
-def ask(text):
-    response = client.models.generate_content(
-        model=MODEL,
-        contents=text,
+# tool name: (description, name of its one argument, or None)
+TOOLS = {
+    "hello": ("Greet the user back", None),
+    "bye": ("Say goodbye without closing", None),
+    "time": ("Show the current time", None),
+    "joke": ("Tell a joke", None),
+    "search": ("Search Google", "query"),
+    "help": ("List what the assistant can do", None),
+    "note": ("Save a note", "text"),
+    "shownotes": ("Show saved notes", None),
+    "open": ("Open an application on this PC", "app"),
+    "apps": ("List which apps can be opened", None),
+    "exit": ("Close the assistant", None),
+    "none": ("Do nothing. Use this when no other tool was clearly requested", None),
+}
+
+
+def build_tool(name, description, arg):
+    properties = {arg: {"type": "string"}} if arg else {}
+    return {
+        "type": "function",
+        "function": {
+            "name": name,
+            "description": description,
+            "parameters": {
+                "type": "object",
+                "properties": properties,
+                "required": list(properties),
+            },
+        },
+    }
+
+
+def route(line, model=MODEL):
+    if not line.strip():
+        return None, ""
+
+    response = ollama.chat(
+        model=model,
+        messages=[
+            {"role": "system", "content": SYSTEM},
+            {"role": "user", "content": line},
+        ],
+        tools=[build_tool(name, *info) for name, info in TOOLS.items()],
+        think=False,
+        options={"temperature": 0},
     )
-    return response.text
+
+    calls = response.message.tool_calls
+    if not calls:
+        return None, ""
+
+    name = calls[0].function.name
+    if name == "none" or name not in TOOLS:
+        return None, ""
+
+    arg = TOOLS[name][1]
+    value = calls[0].function.arguments.get(arg, "") if arg else ""
+    return name, str(value).strip()
