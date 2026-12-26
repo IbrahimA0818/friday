@@ -1,23 +1,71 @@
 # Friday
 
-Friday is a command line assistand im trying to build in python to run stuff in my pc like cleaning/deleting/updating. id say i want it to be something like tony starks AI assistants and i want it to grow in that way.
+A command-line assistant in Python that runs a local LLM on your own PC. The model decides which command you meant; my code decides whether and how to run it.
 
-## What it can do right now
-- `hello` / `bye`: says hey/bye
-- `time`: tells current time
-- `joke`: some lame jokes
-- `search <text>`: searches anything u enter after the search command
-- `help`: lists the commands
-- `exit`: exits program
+## What it does
 
-## How to run it
-1. Install Python 3
-2. Clone the repo: `git clone <your repo URL>`
-3. Go into the folder: `cd friday`
-4. Run it: `python main.py`
-## Where it's going
--  currently cleaning some of the search stuff and trying to make it fool proof. might add soem delay from opening the search thing up and try making it feel more like ur talking to assistant trying to help you search what you want up instead of just searching something.
+| Command | Action |
+|---|---|
+| `hello`, `bye`, `joke` | Small talk |
+| `time` | Show the current time |
+| `search` | Open a Google search |
+| `note`, `shownotes` | Save and read notes |
+| `open`, `apps` | Open an allowed app, or list them |
+| `help`, `exit` | List commands, or quit |
 
+You can also ask in plain language, such as "can u open calculator".
 
-## What I'm learning
-- Ive learned what .Split does, how to correctly use loops in python, and how the numbers after parts means everything after the 1st index (1:)
+## How it works
+
+1. `brain.py` sends your text and a list of tools to `qwen3.5:9b` through Ollama.
+2. The model picks a tool, or `none`. It runs nothing itself.
+3. `main.py` runs the matching function from `commands.py`.
+4. Apps open only if they are in `allowed_apps`.
+
+If Ollama is unavailable, Friday falls back to keyword matching (`router.py`).
+
+## Setup
+
+Requires Windows, Python and [Ollama](https://ollama.com).
+
+```bash
+git clone https://github.com/IbrahimA0818/friday.git
+cd friday
+python -m venv venv
+source venv/Scripts/activate   # Git Bash
+pip install -r requirements.txt
+ollama pull qwen3.5:9b
+python main.py
+```
+
+## Evaluation
+
+`router_eval.json` holds 41 phrases, each with the expected tool and argument. A case passes only if both match exactly.
+
+| Router | Total | Requests needing a tool | Should do nothing |
+|---|---|---|---|
+| Keywords | 21/41 | 12/32 | 9/9 |
+| qwen3.5:9b | 35/41 | 29/32 | 6/9 |
+
+```bash
+python eval_router.py              # keywords
+python eval_router.py qwen3.5:9b   # model
+```
+
+### What I changed
+
+On the first 40 cases, the model scored 32 and often chose a tool when it should have done nothing. Adding an explicit `none` tool and clearer instructions raised it to 34.
+
+### Where it still fails
+
+- **Acts when it shouldn't:** "what time should i go to bed" shows the time, "that joke was terrible" tells a joke, and "shut down my pc" closes Friday.
+- **Rewords arguments:** "the weather in Kent" becomes "weather in Kent", and "i need to buy milk" becomes "buy milk". The tool is right.
+- **Very short typos:** "tim" is read as a greeting.
+
+The prompt was tuned while looking at these cases, so the score is likely optimistic for new phrasing.
+
+## Next
+
+- Search my notes by meaning (retrieval), with its own eval
+- Compare smaller and larger models
+- Add unseen test phrases

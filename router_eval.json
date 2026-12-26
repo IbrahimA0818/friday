@@ -38,5 +38,5 @@
   {"input": "shut down my pc", "expected_tool": null, "expected_args": ""},
   {"input": "my search for a job is going badly", "expected_tool": null, "expected_args": ""},
   {"input": "that joke was terrible", "expected_tool": null, "expected_args": ""},
-  {"input": "asdfghjkl", "expected_tool": null, "expected_args": ""}
+  {"input": "asdfghjkl", "expected_tool": null, "expected_args": ""},{"input": "can you open calc", "expected_tool": "open", "expected_args": "calc"}
 ]
