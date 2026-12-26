@@ -2,6 +2,7 @@ from commands import actions
 import brain
 import router
 
+last = None
 while True:
     line = input("say something: ")
 
@@ -9,7 +10,10 @@ while True:
         continue
 
     try:
-        tool, args = brain.route(line)
+        if line.strip().lower() in ("again", "do that again") and last:
+            tool, args = last[1], last[2]   # reuse the last command
+        else:
+            tool, args = brain.route(line, last=last)
     except Exception as error:
         print(f"model unavailable ({error}), using keywords")
         tool, args = router.route(line)
@@ -21,5 +25,6 @@ while True:
         print("i dont understand that command.")
         continue
 
+    last = (line, tool, args)
     action, _ = actions[tool]
     action(args)

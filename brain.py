@@ -45,9 +45,18 @@ def build_tool(name, description, arg):
     }
 
 
-def route(line, model=MODEL):
+def route(line, model=MODEL, last=None):
     if not line.strip():
         return None, ""
+
+    system = SYSTEM
+    if last:
+            system += (
+        f" The previous request was {last[0]!r}, which ran the {last[1]} "
+        f"tool with argument {last[2]!r}. If the new message asks to repeat "
+        "it, call that same tool with that same argument. If the new message "
+        "says 'too' or 'also' with a new thing, use the same tool on the new thing."
+    )
 
     response = ollama.chat(
         model=model,
