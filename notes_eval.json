@@ -1,0 +1,21 @@
+{
+  "notes": ["buy milk", "Play Marvel Rivals", "clean the house", "pour some juice", "feed bella", "Go to work", "Go to the gym", "go home", "Work on my projects", "apply", "Sleep reminder", "get catfood", "get water", "get food", "get some cleaning supplies", "get gas", "Get up", "delete", "Play Black Panther in Marvel Rivals", "remind me to sell my team in marvel rivals"],
+  "questions": [
+    {"question": "what dairy do i need", "expected": ["buy milk"]},
+    {"question": "something to drink with breakfast", "expected": ["pour some juice", "buy milk"]},
+    {"question": "what does my pet need", "expected": ["feed bella", "get catfood"]},
+    {"question": "when should i exercise", "expected": ["Go to the gym"]},
+    {"question": "what tidying do i have", "expected": ["clean the house"]},
+    {"question": "what should i pick up before cleaning", "expected": ["get some cleaning supplies"]},
+    {"question": "my car is almost empty", "expected": ["get gas"]},
+    {"question": "im thirsty", "expected": ["get water", "pour some juice"]},
+    {"question": "im hungry", "expected": ["get food"]},
+    {"question": "job applications", "expected": ["apply"]},
+    {"question": "coding stuff to do", "expected": ["Work on my projects"]},
+    {"question": "bedtime", "expected": ["Sleep reminder"]},
+    {"question": "morning alarm", "expected": ["Get up"]},
+    {"question": "which hero did i want to play", "expected": ["Play Black Panther in Marvel Rivals"]},
+    {"question": "what was i going to sell", "expected": ["remind me to sell my team in marvel rivals"]},
+    {"question": "when is my shift", "expected": ["Go to work"]}
+  ]
+}

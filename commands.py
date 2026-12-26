@@ -4,6 +4,7 @@ import random
 import webbrowser
 from urllib.parse import quote_plus
 import subprocess
+from search import pick_note
 
 def show_allowed_apps(arg=""):
     for name in allowed_apps:
@@ -49,6 +50,25 @@ def store_notes(idea):
         f.write(idea + "\n")
     print("note added.")
 
+def find_note(args=""):
+    if not args:
+        print("what should i look for?")
+        return
+    if not os.path.exists("notes.txt"):
+        print("you have no notes yet.")
+        return
+    with open("notes.txt") as f:
+        notes = [line for line in f.read().splitlines() if line.strip()]
+    if not notes:
+        print("you have no notes yet.")
+        return
+    try:
+        results = pick_note(args, notes)
+    except Exception as error:
+        print(f"model unavailable ({error})")
+        return
+    print(results[0] if results else "no matching note.")
+
 def search(query):
     if not query:
         print("What are you searching for? Try: search how to make eggs")
@@ -91,6 +111,7 @@ actions = {
     "help" : (show_help, "shows available commands"),
     "note" : (store_notes, "adds a note"),
     "shownotes"  : (show_notes, "shows saved notes"),
+    "find" : (find_note, "searches your notes"),
     "open": (open_app, "opens an allowed app"),
     "apps" : (show_allowed_apps, "shows allowed apps"),
     "exit": (None, "closes the assistant"), # handled in main.py never called
@@ -99,4 +120,5 @@ actions = {
 allowed_apps = {
     "notepad" : "notepad",
     "calculator" : "calc",
+    "calc" : "calc",
 }

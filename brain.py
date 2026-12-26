@@ -6,7 +6,9 @@ SYSTEM = (
     "You route requests for a command-line assistant. "
     "Call a tool only if the user is clearly asking for that action right now. "
     "If no tool fits, the input is unclear, the user is only commenting or asking "
-    "a general question, or the user says not to do something, call none."
+    "a general knowledge question, or the user says not to do something, call none. "
+    "Questions about the user's own things, tasks or plans are answered from "
+    "their saved notes, so call find for those."
 )
 
 # tool name: (description, name of its one argument, or None)
@@ -19,6 +21,7 @@ TOOLS = {
     "help": ("List what the assistant can do", None),
     "note": ("Save a note", "text"),
     "shownotes": ("Show saved notes", None),
+    "find": ("Look up the user's saved notes to answer what they need, have to do or planned", "question"),
     "open": ("Open an application on this PC", "app"),
     "apps": ("List which apps can be opened", None),
     "exit": ("Close the assistant", None),
